@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Tree of Knowledge | Rafael Mesquita</title>
+  <meta name="description" content="The academic path of Rafael Mesquita, drawn as the rings and the vine of a tree.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP BAND. The menu is repeated in every page except the home page.
+     If you rename or add a page, change it in all of them. -->
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <a class="name" href="index.html">Rafael Mesquita</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="publications.html">Publications</a>
+        <a href="books.html">Books</a>
+        <a href="data.html">Data</a>
+        <a href="media.html">Media and misc</a>
+        <a href="profiles.html">Profiles</a>
+        <a href="tree.html" aria-current="page">My Tree of Knowledge</a>
+      </nav>
+    </div>
+    <h1>My Tree of Knowledge</h1>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- The verse stays above both views. -->
+  <blockquote class="verse">
+    <p>“Blessed is the man who trusts in the LORD,<br>
+    And whose hope is the LORD.<br>
+    For he shall be like a tree planted by the waters,<br>
+    Which spreads out its roots by the river,<br>
+    And will not fear when heat comes;<br>
+    But its leaf will be green,<br>
+    And will not be anxious in the year of drought,<br>
+    Nor will cease from yielding fruit.”</p>
+    <footer>Jeremiah 17:7-8 (NKJV)</footer>
+  </blockquote>
+
+  <!-- To rename a view, change the word on its button. -->
+  <div class="switch">
+    <button class="button" data-view="rings">Tree rings</button>
+    <button class="button" data-view="vine">Vine</button>
+  </div>
+  <noscript><p>These drawings need JavaScript, which is turned off in your browser.</p></noscript>
+
+  <!-- FIRST VIEW: one ring for each year. Drawn by rings.js. -->
+  <section id="view-rings" hidden>
+    <svg id="rings" class="rings" viewBox="0 0 660 660" role="group" aria-label="Tree rings, one for each year"></svg>
+    <p class="note">Each ring is a year. Each block is a person I published with, a publication, or a place where I studied, did research or took part in an academic event. Lighter rings are more productive years. Select a ring to see what is in it.</p>
+    <p class="note">More People in my <a href="https://busca-cv-lattes.cnpq.br/orientados-relacionados/3413256846309376">list of supervisees at Lattes</a>.</p>
+    <div id="year-list" class="year-list" aria-live="polite" hidden></div>
+  </section>
+
+  <!-- SECOND VIEW: people and topics that share works. Drawn by vine.js. -->
+  <section id="view-vine" hidden>
+    <div id="filters"></div>
+    <p id="count" class="count" aria-live="polite"></p>
+    <svg id="vine" class="vine" role="group" aria-label="People and topics that share works"></svg>
+    <div id="details" class="details" aria-live="polite" hidden></div>
+  </section>
+</main>
+
+<footer class="wrap">Rafael Mesquita</footer>
+
+<!-- The entries, then the code. Keep this order. -->
+<script src="content.js"></script>
+<script src="site.js"></script>
+<script src="rings.js"></script>
+<script src="vine.js"></script>
+<script src="tree.js"></script>
+</body>
+</html>

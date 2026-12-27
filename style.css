@@ -1,0 +1,192 @@
+/* =====================================================================
+   STYLE.CSS: the look of every page.
+   To change a color, edit it once in the list below.
+   Fonts are ones already installed on people's devices. The browser uses
+   the first one it finds in each list.
+   ===================================================================== */
+
+:root {
+  --band: #dde6ea;      /* background of the band at the top */
+  --ink: #16252e;       /* main text */
+  --accent: #1b4b66;    /* links, buttons and highlights */
+  --quiet: #555555;     /* secondary text */
+  --line: #b9c0c4;      /* thin dividing lines */
+  --page: #ffffff;      /* page background */
+  --serif: Georgia, "Times New Roman", serif;                /* titles */
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;    /* text */
+}
+
+/* ---------- Basics ---------- */
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 17px/1.55 var(--sans);
+}
+
+h1, h2, h3 { font-family: var(--serif); font-weight: normal; }
+h1 { font-size: clamp(34px, 4.4vw, 52px); line-height: 1.12; margin: 32px 0 0; }
+h2 { font-size: 24px; margin: 28px 0 6px; padding-top: 14px; border-top: 1px solid var(--line); }
+h3 { font-size: 23px; line-height: 1.3; margin: 0 0 6px; }
+p  { margin: 0 0 16px; max-width: 40em; }
+a  { color: var(--accent); text-underline-offset: 3px; overflow-wrap: break-word; }
+
+/* A visible outline for people who move around with the keyboard */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* The centred column. 1120px is the widest it can get. */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+main.wrap { padding-top: 30px; padding-bottom: 48px; }
+footer.wrap { padding-top: 16px; padding-bottom: 32px; font-size: 15px; color: var(--quiet); }
+
+/* ---------- Top band and menu ---------- */
+
+.band { background: var(--band); }
+.band .wrap { padding-top: 18px; padding-bottom: 26px; }
+
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 32px; }
+.top a { color: var(--ink); text-decoration: none; padding: 8px 0; }
+.top a:hover { text-decoration: underline; }
+.top .name { font: 21px var(--serif); }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 16px; }
+.top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* ---------- Home page ---------- */
+
+/* Two columns: text on the left, photo and page links on the right */
+.home .wrap { display: grid; grid-template-columns: 1fr 320px; gap: 0 64px; }
+.home .band .wrap { padding-top: 0; padding-bottom: 0; align-items: end; }
+.home h1 { font-size: clamp(38px, 5.6vw, 68px); line-height: 1.08; margin: 64px 0 20px; }
+.home .role { font-size: 19px; max-width: 26em; margin-bottom: 36px; }
+.home .photo {
+  display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+  margin: 48px 0 -72px;            /* the negative margin overlaps the white area */
+  position: relative;
+}
+.home .latest { margin-top: 28px; padding: 14px 18px; border: 1px solid var(--line); border-left: 4px solid var(--accent); }
+.home main.wrap { padding-top: 44px; }
+.home main nav { padding-top: 60px; }
+.home main nav a {
+  display: block; padding: 11px 0; border-bottom: 1px solid var(--line);
+  font: 21px/1.3 var(--serif); text-decoration: none;
+}
+.home main nav a:hover { text-decoration: underline; }
+
+/* ---------- Lists of entries ---------- */
+
+.entry { padding: 12px 0; max-width: 50em; font-size: 16px; }
+.entry p { margin-bottom: 8px; }
+.entry:target { background: #f1f5f7; box-shadow: 0 0 0 12px #f1f5f7; }   /* arrived here from a Related link */
+.spaced .entry { padding: 26px 0; border-top: 1px solid var(--line); max-width: none; }
+.spaced .entry:first-child { border-top: 0; padding-top: 8px; }
+.meta, .related { font-size: 15px; color: var(--quiet); }
+
+/* Books: fixed-size cover on the left */
+.with-image { display: grid; grid-template-columns: 160px 1fr; gap: 28px; }
+.with-image img { width: 160px; height: 240px; object-fit: cover; display: block; }
+
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.button {
+  display: inline-block; padding: 9px 16px; font: 16px/1.4 var(--sans);
+  border: 1px solid var(--accent); color: var(--accent); background: var(--page);
+  text-decoration: none; cursor: pointer;
+}
+.button:hover { background: var(--band); }
+.button[aria-pressed="true"] { background: var(--accent); color: #ffffff; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 13px 0; border-bottom: 1px solid var(--line); }
+
+.notice { border: 1px solid #a33; padding: 14px 18px; max-width: none; }
+
+/* ---------- Filters ---------- */
+
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; margin-bottom: 10px; font-size: 16px; }
+.controls label { flex: 1 1 150px; display: grid; gap: 3px; }
+.controls select {
+  width: 100%; height: 44px; padding: 0 10px; font: 16px var(--sans);
+  color: var(--ink); background: var(--page); border: 1px solid #767676; border-radius: 0;
+}
+.controls .button { height: 44px; }
+.count { font-size: 16px; color: var(--quiet); margin: 0 0 8px; }
+
+/* ---------- My Tree of Knowledge: verse, buttons and vine ---------- */
+
+.verse { width: fit-content; max-width: 100%; margin: 0 0 28px; font: 16px/1.6 var(--serif); }
+.verse p { margin: 0; max-width: none; }
+.verse footer { margin-top: 8px; font: 14px var(--sans); color: var(--quiet); }
+
+.switch { display: flex; margin-bottom: 20px; }
+.switch .button + .button { border-left: 0; }
+
+.vine { display: block; width: 100%; font: 15px var(--sans); margin: 8px 0; }
+.vine path { fill: none; stroke: #c3cbcf; }
+.vine text { fill: var(--ink); }
+.vine .heading { fill: var(--quiet); }
+.vine circle { fill: var(--accent); }
+.vine .hit { fill: transparent; }          /* invisible, makes small items easier to tap */
+.vine [role="button"] { cursor: pointer; outline: none; }
+.vine [role="button"]:focus-visible text, .vine [role="button"]:hover text { text-decoration: underline; }
+.vine path.on { stroke: var(--accent); }
+.vine .chosen text { font-weight: bold; }
+.vine .off { opacity: .2; }
+
+/* Details of whatever was selected. It stays in view while the vine scrolls. */
+.details {
+  position: sticky; bottom: 0; max-height: 38vh; overflow: auto;
+  background: var(--page); border-top: 2px solid var(--accent); padding: 14px 0;
+}
+.details h3 { font-size: 20px; padding-top: 6px; }
+#close-details { float: right; margin-left: 16px; }
+.details .entry { padding: 8px 0; }
+
+/* ---------- My Tree of Knowledge: rings ---------- */
+
+.rings { display: block; width: 100%; max-width: 620px; margin: 0 auto; height: auto; font: 18px var(--sans); }
+.rings text { fill: var(--ink); pointer-events: none; }
+.rings .year { font-weight: bold; text-anchor: middle; }
+.rings g { cursor: pointer; outline: none; }
+.rings .off { opacity: .45; }
+.rings .hit { fill: none; stroke: transparent; pointer-events: stroke; }
+.rings .outline { fill: none; stroke: var(--ink); stroke-width: 2; pointer-events: none; }
+.rings g:focus-visible .hit { stroke: rgb(22 37 46 / .3); }
+.note { max-width: 620px; margin: 0 auto 10px; font-size: 16px; color: var(--quiet); }
+.year-list .head { display: flex; align-items: center; gap: 8px; }
+.year-list h2 { border: 0; margin: 0 16px 0 0; padding: 0; font-size: 36px; }
+.year-list { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 18px; }
+.lists { display: grid; grid-template-columns: 1.5fr 1fr 1.5fr; gap: 0 40px; }
+.year-list h3 { font-size: 19px; margin: 16px 0 4px; }
+.year-list h3 i { display: inline-block; width: 12px; height: 12px; margin-right: 8px; }
+.year-list ul { margin: 0; padding-left: 20px; }
+.year-list li, .year-list p { font-size: 16px; padding: 2px 0; margin: 0; }
+.year-list button:disabled { opacity: .35; cursor: default; }
+
+/* ---------- Phones and narrow windows ---------- */
+
+@media (max-width: 760px) {
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  h1 { margin-top: 24px; }
+  .home .wrap { grid-template-columns: minmax(0, 1fr); }
+  .home h1 { margin: 32px 0 16px; }
+  .home .role { margin: 0; }
+  .home .photo { width: 62%; margin: 28px 0 -40px; }
+  .home main.wrap { padding-top: 56px; }
+  .home main nav { order: -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; padding: 0 0 28px; }
+  .controls label { flex-basis: 40%; }
+  .with-image { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; }
+  .with-image img { width: 96px; height: 144px; }
+  .vine { font-size: 12.5px; }
+  .rings { font-size: 25px; }
+  .rings .year { font-size: 23px; }
+  .lists { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Printing: leave out the controls ---------- */
+
+@media print {
+  .controls, .switch, .top nav { display: none; }
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Check content.js</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- A helper for you, not for visitors. No page links to it.
+     Open it after editing content.js to look for mistakes. -->
+<main class="wrap">
+  <h1>Check content.js</h1>
+  <div id="result"></div>
+</main>
+
+<!-- Remembers any typing mistake that stops content.js from being read -->
+<script>
+  let mistake = null;
+  window.onerror = (message, file, line) => { mistake = line
+    ? `The browser says: ${message}, near line ${line} of content.js.`
+    : `To see the line number, open this page on your published site.`; };
+</script>
+<script src="content.js"></script>
+<script>
+  const problems = [], show = text => problems.push(text);
+
+  if (typeof ENTRIES === "undefined") {
+    show(`content.js cannot be read. ${mistake || ""} Look there, or just above, for a missing comma, backtick or bracket.`);
+  } else {
+    const statuses = {
+      article: ["Published", "In press"], chapter: ["Published", "In press"], book: ["Published", "In press"],
+      project: ["Ongoing", "Concluded"], dataset: null, media: null,
+    };
+    const needed = {
+      article: ["reference"], chapter: ["reference"], book: ["text"], project: ["text"], dataset: ["text"], media: [],
+    };
+    const ids = ENTRIES.map(e => e.id), spellings = {};
+
+    const goodYear = year => Number.isInteger(year) && year > 1900 && year < 2200;
+
+    if (typeof PLACES === "undefined") show("The list PLACES is missing from content.js.");
+    else PLACES.forEach((p, i) => {
+      const name = `Place ${i + 1} (${p.city || "no city"})`;
+      if (!goodYear(p.year)) show(`${name}: the year must be a number of four digits, without backticks.`);
+      for (const field of ["city", "visit"]) if (!p[field]) show(`${name}: "${field}" is missing.`);
+    });
+
+    if (SETTINGS.latest && !ENTRIES.some(e => e.id === SETTINGS.latest && ["article", "chapter", "book"].includes(e.type)))
+      show(`"latest" is ${SETTINGS.latest}, which is not the id of an article, chapter or book.`);
+
+    ENTRIES.forEach((e, i) => {
+      const name = `Entry ${i + 1} (${e.id || e.title || "no id"})`;
+      if (!(e.type in needed)) { show(`${name}: the type "${e.type}" is not one of ${Object.keys(needed).join(", ")}.`); return; }
+      if (!/^[A-Za-z0-9_-]+$/.test(e.id || "")) show(`${name}: the id is missing, or has spaces, accents or symbols. Use letters, numbers and hyphens.`);
+      if (ids.indexOf(e.id) !== i) show(`${name}: another entry already uses this id.`);
+      if (!goodYear(e.year)) show(`${name}: the year must be a number of four digits, without backticks.`);
+      for (const field of ["title", ...needed[e.type]]) if (!e[field]) show(`${name}: "${field}" is missing.`);
+      if (statuses[e.type] && !statuses[e.type].includes(e.status)) show(`${name}: the status should be ${statuses[e.type].join(" or ")}.`);
+      for (const field of ["topics", "people", "links", "related"])
+        if (e[field] !== undefined && !Array.isArray(e[field])) show(`${name}: "${field}" must be inside square brackets [ ].`);
+      for (const link of [].concat(e.links || [])) if (!/^https?:\/\//.test(link.url || "")) show(`${name}: a link does not start with https://`);
+      if (e.type === "media" && !(e.links || []).length) show(`${name}: a media entry needs one link.`);
+      for (const id of [].concat(e.related || [])) if (!ids.includes(id)) show(`${name}: "related" mentions ${id}, which does not exist.`);
+      for (const field of ["topics", "people"]) for (const word of [].concat(e[field] || [])) {
+        const plain = field + word.trim().toLowerCase();
+        if (spellings[plain] && spellings[plain] !== word) show(`${name}: "${word}" is spelled "${spellings[plain]}" elsewhere.`);
+        spellings[plain] ||= word;
+      }
+      if (e.image) {
+        const picture = new Image();
+        picture.onerror = () => { show(`${name}: the picture ${e.image} was not found.`); report(); };
+        picture.src = e.image;
+      }
+    });
+  }
+
+  function report() {
+    const box = document.getElementById("result");
+    box.textContent = "";
+    const intro = document.createElement("p");
+    intro.textContent = problems.length ? `Problems found: ${problems.length}` : `No problems found in ${ENTRIES.length} entries.`;
+    const list = document.createElement("ul");
+    for (const text of problems) { const item = document.createElement("li"); item.textContent = text; list.append(item); }
+    box.append(intro, list);
+  }
+  report();
+</script>
+</body>
+</html>
