@@ -63,6 +63,18 @@ const ENTRIES = [
   /* ------------------------------ ARTICLES ------------------------------ */
 
   {
+    id: `late-fusion`,
+    type: `article`,
+    title: `Combining clusters from network analysis with topic modeling: a late-fusion approach`,
+    year: 2026,
+    status: `In press`,
+    topics: [`Network analysis`, `Text analysis`, `Methods and research design`],
+    people:  [`Vanessa Lira`, `José Galdino Neto`, `Antonio Pires`],
+    reference: `Mesquita, Rafael, Vanessa Lira, José Francelino Galdino Neto, and Antonio Henrique Pires dos Santos. “Combining clusters from network analysis with topic modeling: a late-fusion approach.” *Political Science Research and Methods*, forthcoming.`,
+    links: [],
+    related: [],
+  },
+  {
     id: `human-rights-breakthrough`,
     type: `article`,
     title: `Testing the Human Rights Breakthrough Hypothesis through a Citation Analysis of United Nations Resolutions`,
